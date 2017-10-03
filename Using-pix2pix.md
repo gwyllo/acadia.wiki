@@ -35,11 +35,9 @@ end
 ```
 
 Usage:
-
-*name* should match whatever it was called during training.
+The source images should be in the *val* folder of mydataset  
+*name* should match whatever it was called during training.  
 `DATA_ROOT=./datasets/mydataset name=mydataset_generation which_direction=BtoA th test.lua`
-
-
 
 ### train.lua options:
 

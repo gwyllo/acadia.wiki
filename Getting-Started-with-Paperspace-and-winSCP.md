@@ -10,7 +10,7 @@
 
 ### After launching the image:
 - [Change display size](https://paperspace.zendesk.com/hc/en-us/articles/236411027-Change-resolution-resize-Linux-desktop)
-- Change account password in terminal using *passwd*. I am using *rmit2017!*.
+- Change account password in terminal using *passwd*. I am using *rmit2017!*
 
 ### General notes
 - Remember to shut down unused GPU images.

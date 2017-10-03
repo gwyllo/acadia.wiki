@@ -17,7 +17,7 @@ Since tests usually require a target, a couple of changes need to be made to all
 
 Changes:
 - Insert `single_image = 1,` into `opt = {}` in test.lua (line 35)
-- Change `local function loadImage(path)` to the following:
+- Change `local function loadImage(path)` in `data/donkey_folder.lua` to the following:
 ```
 local function loadImage(path)
    local input = image.load(path, 3, 'float')

@@ -12,6 +12,34 @@ refer *https://github.com/phillipi/pix2pix*
 ### Viewing training
 - Use torch display `th -ldisplay.start 8000 0.0.0.0` and visit in browser `localhost:8000`
 
+### Testing a single image.
+Since tests usually require a target, a couple of changes need to be made to allow testing of a single image. To do this, we will just use the original image twice - as the source and the target - which means we can run either AtoB or BtoA without code changes.
+
+Changes:
+- Insert `single_image = 1,` into `opt = {}` in test.lua (line 35)
+- Change `local function loadImage(path)` to the following:
+```
+local function loadImage(path)
+   local input = image.load(path, 3, 'float')
+   if opt.single_image== 0 then
+     local h = input:size(2)
+     local w = input:size(3)
+
+     local imA = image.crop(input, 0, 0, w/2, h)
+     local imB = image.crop(input, w/2, 0, w, h)
+   
+     return imA, imB
+   end
+   return input, input
+end
+```
+
+Usage:
+
+*name* should match whatever it was called during training.
+`DATA_ROOT=./datasets/mydataset name=mydataset_generation which_direction=BtoA th test.lua`
+
+
 
 ### train.lua options:
 

@@ -4,11 +4,13 @@
 - Promo code for $10 credit: OILPN8
 
 ### After creating the image:
+- Your public IP and generated password were emailed to you
 - Disable automatic snapshots. These cost $1 (for a 5gb image)
 - Rename the machine
 
 ### After launching the image:
 - [Change display size](https://paperspace.zendesk.com/hc/en-us/articles/236411027-Change-resolution-resize-Linux-desktop)
+- Change account password in terminal using *passwd*.
 
 ### General notes
 - Remember to shut down unused GPU images.

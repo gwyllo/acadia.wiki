@@ -1,0 +1,23 @@
+# paperspace basics
+
+When creating the image:
+- Yes to public IP (needed for ssh/ftp). Costs extra $3/mo
+- Promo code for $10 credit: OILPN8
+
+After creating the image:
+- Disable automatic snapshots. These cost $1 (for a 5gb image)
+- Rename the machine
+
+After launching the image:
+- [Change display size](https://paperspace.zendesk.com/hc/en-us/articles/236411027-Change-resolution-resize-Linux-desktop)
+
+General notes
+- Remember to shut down unused GPU images.
+
+Notes:
+- Need to contact support for GPU machines
+- Need to contact support for more than 5 concurrent machines
+
+# WinSCP
+
+- You were emailed the ssh details, they should be paperspace@ipaddress, and a generated password

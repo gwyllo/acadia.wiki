@@ -65,6 +65,7 @@ class AcadiascraperItem(scrapy.Item):
 
 Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up.
 
+```python
 # import the necessary packages
 # -*- coding: utf-8 -*-
 from timecoverspider.items import *

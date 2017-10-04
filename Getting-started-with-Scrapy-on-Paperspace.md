@@ -97,8 +97,10 @@ class ArchdailySpider(scrapy.Spider):
 		#Lets try to grab some images. We can even check to markup to only get certain
 		# types of images. Here we can check if image is a drawing
 		#img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@src").extract()
-		#photographs are identified with the © symbol - in this example we will grab those
-		img = response.xpath("//img[contains(@alt, '©')]/@src").extract()
+		#photographs are identified with the © symbol
+		#img = response.xpath("//img[contains(@alt, '©')]/@src").extract()
+		#all images
+		img = response.xpath("//img/@src").extract()
 		#store the result 
 		imageURL = [response.urljoin(i) for i in img]
 

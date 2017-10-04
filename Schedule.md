@@ -14,6 +14,7 @@
 ## Day 2
 ### Morning
 * Intro to frameworks
+* Intro to bash
 * Intro to python
 * Intro to scrapy
 * Intro to tweepy
@@ -21,11 +22,13 @@
 ### Afternoon
 * Break in to groups
 * Work with leaders of the groups to scrape data and begin training models 
+* Tweaking input data / photoshop batch
 
 ## Day 3
 ### Morning
-* Tweaking input data
-* Feedback loops 
+* Presentation of results
+* Feedback loops on local machine
+* Calibration
 
 ### Afternoon
 * Publishing bots

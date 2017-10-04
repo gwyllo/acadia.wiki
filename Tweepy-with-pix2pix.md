@@ -19,3 +19,6 @@ Create the following files:
 ```
 #secrets.py
 ```
+
+### resolving crashes
+If a python process crashes, but is still listening, you wont be able to start another. To force close it, use `pkill -9 python` to kill all python instances.

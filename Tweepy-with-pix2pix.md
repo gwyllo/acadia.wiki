@@ -6,10 +6,6 @@ Make a shell script to execute the model. `~/ml/pix2pix/pix2pix_eval.sh`
 
 Make the script executable: `chmod +x pix2pix_eval.sh`
 
-Make your directories:  
-`mkdir ~/ml/pix2pixbot`  
-`cd ~/ml/pix2pixbot`  
-
 Install tweepy
 `sudo pip install tweepy`
 

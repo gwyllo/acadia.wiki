@@ -68,7 +68,7 @@ Now we will write the python code that actually tells our spider what to do. Cre
 ```python
 # import the necessary packages
 # -*- coding: utf-8 -*-
-from timecoverspider.items import *
+from acadiascraper.items import *
 import scrapy
  
 class ArchdailySpider(scrapy.Spider):
@@ -84,7 +84,7 @@ class ArchdailySpider(scrapy.Spider):
 			if href is not None:
 				urlpath = response.urljoin(href.xpath("@href").extract_first())
 				#call the parse_project function
-				yield scrapy.Request(urlpath, self.parse_covers)
+				yield scrapy.Request(urlpath, self.parse_project)
 		
 		# Alternatively, if your site doesnt support page numbers in the url, 
 		# you can extract the 'Next' link from the pagination, load it and parse it
@@ -98,7 +98,7 @@ class ArchdailySpider(scrapy.Spider):
 		# types of images. Here we can check if image is a drawing
 		#img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@src").extract()
 		#photographs are identified with the © symbol - in this example we will grab those
-		img = response.xpath(u"//img[contains(@alt, '©')]/@src").extract()
+		img = response.xpath("//img[contains(@alt, '©')]/@src").extract()
 		#store the result 
 		imageURL = [response.urljoin(i) for i in img]
 
@@ -111,6 +111,8 @@ class ArchdailySpider(scrapy.Spider):
 		if imageURL is not None and ("Houses" in tags):
 			yield AcadiascraperItem(title=title, tags=tags, body = body, file_urls=imageURL)
 ```
+
+You might need to change the line endings to unix by going to Edit > EOL Conversion > Unix. 
 
 I'll walk through this code one step at a time. First we are make sure we are working with the right encoding and import all of the libraries we will need.
 

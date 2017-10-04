@@ -28,3 +28,16 @@
 - I suggest using transfer in background.
 - You can increase the number of simultaneous transfers to help speed things up.
 - You can also upload a zip and extract it which is a little faster.
+
+# Notepad++
+### Connecting
+
+- Open Notepad++ and go to Plugins > NPPFTP > Show Window
+- Click on the cog in the window and go to Profile Settings
+- Create a new profile called Paperspace
+- Enter the public ip of your Paperspace instance in the host name setting
+- Enter port as 22
+- Enter username as paperspace
+- Enter your password and click ok
+- Click on the plug icon in the same NPPFTP window
+- Click on the Paperspace profile to connect. You may need to re-enter your password.

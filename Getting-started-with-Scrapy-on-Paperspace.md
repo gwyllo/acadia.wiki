@@ -29,4 +29,4 @@ scrapy startproject acadiascraper
 
 ## Modifying the acadiascraper project settings 
 
-I'm using Notepad++ FTP to edit files since it is quicker than the paperspace remote desktop. If you want to setup Notepad++ FTP you can do so [here] (Getting Started with Paperspace, winSCP and Notepad++).
+I'm using Notepad++ FTP to edit files since it is quicker than the paperspace remote desktop. If you want to setup Notepad++ FTP you can do so [here](Getting Started with Paperspace, winSCP and Notepad++).

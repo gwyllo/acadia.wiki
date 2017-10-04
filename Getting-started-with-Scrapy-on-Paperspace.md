@@ -29,4 +29,12 @@ scrapy startproject acadiascraper
 
 ## Modifying the acadiascraper project settings 
 
-I'm using Notepad++ FTP to edit files since it is quicker than the paperspace remote desktop. If you want to setup Notepad++ FTP you can do so [here](https://github.com/gwyllo/acadia/wiki/Getting-Started-with-Paperspace, winSCP and Notepad++)
+Note - I'm using Notepad++ FTP to edit files since it is quicker than the paperspace remote desktop. If you want to setup Notepad++ FTP you can do so [here](https://github.com/gwyllo/acadia/wiki/Getting-Started-with-Paperspace,-winSCP-and-Notepad--)
+
+Navigate to your ~/acadiascraper/settings.py file and open it. Find the ITEM_PIPELINES setting and uncomment it to change it to 
+
+```python
+ITEM_PIPELINES = {
+   'scrapy.contrib.pipeline.images.FilesPipeline': 1,
+}
+```

@@ -112,10 +112,20 @@ class ArchdailySpider(scrapy.Spider):
 			yield AcadiascraperItem(title=title, tags=tags, body = body, file_urls=imageURL)
 ```
 
-I'll walk through this code one step at a time. First we are going to make sure we are working with the right encoding and import all of the libraries we will need.
+I'll walk through this code one step at a time. First we are make sure we are working with the right encoding and import all of the libraries we will need.
 
-Then we will define our spider class and implement the start_requests method that is called by the spider on initialisation. This spider is going to crawl pages from archdaily - but you can use the exact same structure to crawl any paginated website. 
+Then we define our spider class and implement the start_requests method that is called by the spider on initialisation. This spider is going to crawl pages from archdaily - but you can use the exact same structure to crawl any paginated website. 
 
 The parse method gets called once per page in our start pages. You can also run this recursively to scrape pages with 'next' buttons etc. 
 
-We define the parse_project method to tell our spider what to scrape. The spider will save any images it find to the output directory we specified in settings.py, and will create a json file with all of our data. 
+We define the parse_project method to tell our spider what to scrape. 
+
+## Running the spider 
+
+Open a new terminal and run the following command. 
+
+```bash
+scrapy crawl archdaily-spider -o output.json
+```
+
+The spider will save any images it find to the output directory we specified in settings.py, and will create a json file with all of our data. 

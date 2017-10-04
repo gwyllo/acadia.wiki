@@ -1,5 +1,9 @@
 ## tweepy with pix2pix
 
+### Make a backup folder
+Since we're removing data from our /val folder, let's back it up somewhere...  
+`mkdir ~/ml/pix2pix/datasets/mydatasetname/val_old`
+
 ### Make a shell script to execute the model
 Make a shell script to execute the model. `~/ml/pix2pix/pix2pix_eval.sh`  
 `DATA_ROOT=./datasets/mydataset name=mydataset_generation which_direction=BtoA th test.lua`  

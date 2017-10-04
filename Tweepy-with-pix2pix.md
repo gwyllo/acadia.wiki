@@ -1,4 +1,4 @@
-## tweepy with pix2pix
+## Tweepy with pix2pix
 
 ### Make a backup folder
 Since we're removing data from our /val folder, let's back it up somewhere...  

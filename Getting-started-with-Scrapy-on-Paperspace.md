@@ -43,7 +43,7 @@ ITEM_PIPELINES = {
 Then go ahead and change the directory where scrapy will save files to by adding the following to the end of settings.py file. We will also change the default encoding to make it slightly easier to scrape rich text. Once you've made these changes hit Ctrl+S to save the file and upload it to our paperspace instance.
 
 ```python
-FILES_STORE = "/home/paperspace/acadiaspider/output"
+FILES_STORE = "/home/paperspace/acadiascraper/output"
 FEED_EXPORT_ENCODING = 'utf-8'
 ```
 

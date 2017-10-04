@@ -35,6 +35,29 @@ Navigate to your ~/acadiascraper/settings.py file and open it. Find the ITEM_PIP
 
 ```python
 ITEM_PIPELINES = {
-   'scrapy.contrib.pipeline.images.FilesPipeline': 1,
+#	'acadiascraper.pipelines.AcadiascraperPipeline': 300,
+	'scrapy.contrib.pipeline.images.FilesPipeline': 1,
 }
+```
+
+Then go ahead and change the directory where scrapy will save files to by adding the following to the end of settings.py file. We will also change the default encoding to make it slightly easier to scrape rich text. Once you've made these changes hit Ctrl+S to save the file and upload it to our paperspace instance.
+
+```python
+FILES_STORE = "/home/paperspace/acadiaspider/output"
+FEED_EXPORT_ENCODING = 'utf-8'
+```
+
+Now we will edit items.py to define all of the fields we intend to scrape. All we are doing here is getting scrapy to build a dictionary that it will later populate with all of the data returned by the spiders. You can modify the names of these items (or add more) to whatever makes sense for your project. 
+
+Here is a pretty thorough template for our ACADIA bots.
+
+```python 
+class AcadiascraperItem(scrapy.Item):
+    title = scrapy.Field()
+	tags = scrapy.Field()
+	body = scrapy.Field()
+	file_urls = scrapy.Field()
+	files = scrapy.Field()
+
+
 ```

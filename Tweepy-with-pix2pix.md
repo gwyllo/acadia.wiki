@@ -1,5 +1,7 @@
 ## Tweepy with pix2pix
-
+  
+Please see https://scotch.io/tutorials/build-a-tweet-bot-with-python  
+  
 ### Make a backup folder
 Since we're removing data from our /val folder, let's back it up somewhere...  
 `mkdir ~/ml/pix2pix/datasets/mydatasetname/val_old`

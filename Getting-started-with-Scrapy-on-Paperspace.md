@@ -124,9 +124,10 @@ We define the parse_project method to tell our spider what to scrape.
 
 ## Running the spider 
 
-Open a new terminal and run the following command. 
+Open a new terminal and navigate to the acadiascraper folder. Then run the following command. 
 
 ```bash
+cd acadiascraper
 scrapy crawl archdaily-spider -o output.json
 ```
 

@@ -1,12 +1,11 @@
 ## tweepy with pix2pix
 
-Make a shell script to execute the model. `/ml/pix2pix/pix2pix_eval.sh`  
+Make a shell script to execute the model. `~/ml/pix2pix/pix2pix_eval.sh`  
 `DATA_ROOT=./datasets/mydataset name=mydataset_generation which_direction=BtoA th test.lua`
 
 Make your directories:  
-`cd ~`  
-`mkdir ml/pix2pixbot`  
-`cd ml/pix2pixbot`  
+`mkdir ~/ml/pix2pixbot`  
+`cd ~/ml/pix2pixbot`  
 
 Install tweepy
 `sudo pip install tweepy`

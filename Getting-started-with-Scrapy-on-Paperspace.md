@@ -27,7 +27,6 @@ Once Scrapy is installed and running you can run the startproject command to set
 scrapy startproject acadiascraper
 ```
 
-## Modifying the acadiascraper settings 
+## Modifying the acadiascraper project settings 
 
-
-
+I'm using Notepad++ FTP to edit files since it is quicker than the paperspace remote desktop. If you want to setup Notepad++ FTP you can do so [here] ().

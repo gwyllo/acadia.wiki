@@ -16,7 +16,7 @@ refer *https://github.com/phillipi/pix2pix*
 Since tests usually require a target, a couple of changes need to be made to allow testing of a single image. To do this, we will just use the original image twice - as the source and the target - which means we can run either AtoB or BtoA without code changes.
 
 Changes:
-- Insert `single_image = 1,` into `opt = {}` in test.lua (line 35)
+- Insert `single_image = 1,` into `opt = {}` in test.lua (line 35) and train.lua
 - Change `local function loadImage(path)` in `data/donkey_folder.lua` to the following:
 ```
 local function loadImage(path)

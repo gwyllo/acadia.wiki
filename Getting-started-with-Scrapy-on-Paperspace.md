@@ -47,17 +47,43 @@ FILES_STORE = "/home/paperspace/acadiaspider/output"
 FEED_EXPORT_ENCODING = 'utf-8'
 ```
 
+## Creating a Spider
+
 Now we will edit items.py to define all of the fields we intend to scrape. All we are doing here is getting scrapy to build a dictionary that it will later populate with all of the data returned by the spiders. You can modify the names of these items (or add more) to whatever makes sense for your project. 
 
-Here is a pretty thorough template for our ACADIA bots.
+Here is a pretty thorough template for our ACADIA bots. Save and upload this when you're done.
 
 ```python 
+import scrapy
 class AcadiascraperItem(scrapy.Item):
-    title = scrapy.Field()
+	title = scrapy.Field()
 	tags = scrapy.Field()
 	body = scrapy.Field()
 	file_urls = scrapy.Field()
 	files = scrapy.Field()
+```
 
+Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up.
 
+I'll walk through this code one step at a time. First we are going to make sure we are working with the right encoding and import all of the libraries we will need.
+
+```python
+# import the necessary packages
+# -*- coding: utf-8 -*-
+from timecoverspider.items import *
+import scrapy
+```
+
+Then we will define our spider class and implement the start_requests method that is called by the spider on initialisation. This spider is going to crawl pages from archdaily - but you can use the exact same structure to crawl any paginated website. 
+
+```python
+class AcadiaSpider(scrapy.Spider):
+	#we will use the name of the spider to run our program
+	name = "archdaily-spider"
+	def start_requests(self):
+		#iterate over pages to scrape
+		for page in range(0,1):
+			yield self.make_requests_from_url('http://www.archdaily.com/projects/page/%d'%page)
+	#an alternative to start_requests is to define start_urls
+	#start_urls = ["http://www.archdaily.com/projects/page/1","http://www.archdaily.com/projects/page/2","http://www.archdaily.com/projects/page/3"]
 ```

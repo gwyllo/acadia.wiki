@@ -97,9 +97,9 @@ class ArchdailySpider(scrapy.Spider):
 		# types of images. Here we can check if image is a drawing
 		img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@data-src").extract()
 		#photographs are identified with the © symbol
-		#img = response.xpath(u"//img[contains(@alt, '©')]/@src").extract()
+		#img = response.xpath(u"//img[contains(@alt, '©')]/@data-src").extract()
 		#all images
-		#img = response.xpath("//img/@src").extract()
+		#img = response.xpath("//img/@data-src").extract()
 		#store the result 
 		imageURL = [response.urljoin(i) for i in img]
 		

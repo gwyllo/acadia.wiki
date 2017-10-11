@@ -2,27 +2,30 @@
 ### Morning
 * Overview of the project
 * Intro lecture from CN + GJ
-* Intro lecture from Ben
-* Intro lecture from Gene
+* Intro lecture from Ben- very brief overview of what a neural network is
 
-* Intro to neural networks 
-
-### Afternoon
-* Conv networks
-* Visualisation - tSNE, latent space
-
-## Day 2
-### Morning
-* Intro to frameworks
 * Intro to bash
 * Intro to python
-* Intro to scrapy
 * Intro to tweepy
 
 ### Afternoon
+* Intro to scrapy
+* Intro to pix2pix
 * Break in to groups
 * Work with leaders of the groups to scrape data and begin training models 
-* Tweaking input data / photoshop batch
+
+## Day 2
+### Morning
+* Gene lecture
+* Neural network overview - how to effectively train, basic maths
+* Working with torch + tensorflow
+* Convolutional networks
+* Visualisation - tSNE, latent space
+
+### Afternoon
+
+* Tweaking frameworks / project goals with gene
+* Retrain models / calibrate
 
 ## Day 3
 ### Morning

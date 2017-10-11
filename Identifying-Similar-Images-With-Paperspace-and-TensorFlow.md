@@ -350,7 +350,7 @@ One you have classified all of your images and saved the feature vectors as .npz
 python build_tree.py
 ```
 
-## Appending and Searching the Tree
+## Searching the Tree
 Finally we depart from the tutorial content with our own search script. This is essentially a combo of the other two scripts: it first uses tensorflow to extract the feature vector from our image, then loads our ANN tree and uses this vector to search for nearest neighbours. These neighbours are saved in a json file and the closest image is also saved. 
 
 ```python
@@ -361,6 +361,7 @@ import re
 import sys
 import glob
 import json
+import shutil
 from collections import defaultdict
 import numpy as np
 from six.moves import urllib
@@ -430,17 +431,19 @@ def main(_):
 	image = glob.glob(sys.argv[1])[0]
 	image_name = image.split('.')[0]
 	image_indexes = search(image)
-	print(image_indexes)
+	#create json for output
+	if not os.path.exists('search_results'):
+		os.makedirs('search_results')
 	file_list = os.listdir('image_vectors')
+	#get image name of closest file
+	closest_file = file_list[image_indexes[0]][:-4]
+	shutil.copyfile('data/drawings/'+closest_file, 'search_results/'+closest_file)
+	
 	named_nearest_neighbors = []
 	for file_index in image_indexes:
 		neighbour_file_name = file_list[file_index]
 		named_nearest_neighbors.append({ 'filename': neighbour_file_name})
 		
-	#create json for output
-	if not os.path.exists('search_results'):
-		os.makedirs('search_results')
-	
 	with open('search_results/' + image_name + '.json', 'w') as out:
 		json.dump(named_nearest_neighbors, out)
 	print("all done")

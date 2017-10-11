@@ -18,13 +18,13 @@
 ### Morning
 * Gene lecture
 * Neural network overview - how to effectively train, basic maths
-* Working with torch + tensorflow
 * Convolutional networks
 * Visualisation - tSNE, latent space
 
 ### Afternoon
 
-* Tweaking frameworks / project goals with gene
+* Working with torch + tensorflow
+* Tweaking frameworks / project goals with gene - e.g. visualising layers, working with stackGan etc
 * Retrain models / calibrate
 
 ## Day 3

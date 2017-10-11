@@ -3,11 +3,11 @@ These instructions are based off of the tutorial [here](http://douglasduhaime.co
 
 Image Search requires the following libraries in addition to those that are installed on the paperspace machine learning image. If you are using our ACADIA image these will already be installed. 
 
-'''bash
+```bash
 sudo pip install psutil
 sudo pip install annoy
 sudo pip install nltk
-'''
+```
 
 ## Optional - scrape a dataset
 Follow the tutorial on scrapy [here](https://github.com/gwyllo/acadia/wiki/Getting-Started-with-Scrapy-on-Paperspace) to create a custom data set for searching. Alternatively, use a dataset generated from rhino or grasshopper using (TODO: TUTORIAL). A further suggestion is to modify existing datasets - e.g. convert single plans to 9 smaller images detailing rooms.
@@ -19,7 +19,7 @@ Image features are extracted from Google's pre-trained 'Inception2015' classific
 - Put your data in a folder in ml/imagesearch/data. For our tutorial model we used a collection of 2000 drawings from archdaily. 
 - Create a new python script in ml/imagesearch called classify_image.py. Use the following code from Douglas du Haime's tutorial:
 
-'''python
+```python
 from __future__ import absolute_import, division, print_function
 
 """
@@ -302,18 +302,18 @@ def main(_):
     print("all done")
 if __name__ == '__main__':
   tf.app.run()
-'''
+```
 
 - To run this code, use the following bash command passing in the location of your data directory.
 
-'''bash
+```bash
 python classify_images.py "data/your_director/*"
-'''
+```
 
 ## Building Nearest Neighbour Tree
 We're going to extend the reference tutorial a little bit by building a static tree of our library of images to search. We can then search this tree with the feature vector of any given image, making things nice and fast. 
 
-'''python
+```python
 from annoy import AnnoyIndex
 from scipy import spatial
 from nltk import ngrams
@@ -342,18 +342,18 @@ for file_index, i in enumerate(infiles):
   t.add_item(file_index, file_vector)
 t.build(trees)
 t.save('tree.ann')
-'''
+```
 
 One you have classified all of your images and saved the feature vectors as .npz files, you can now use this script to build the ANN tree. This will save the tree to a file called tree.ann to the imagesearch folder for use later.
 
-'''bash
+```bash
 python build_tree.py
-'''
+```
 
 ## Appending and Searching the Tree
 Finally we depart from the tutorial content with our own search script. This is essentially a combo of the other two scripts: it first uses tensorflow to extract the feature vector from our image, then loads our ANN tree and uses this vector to search for nearest neighbours. These neighbours are saved in a json file and the closest image is also saved. 
 
-'''python
+```python
 from __future__ import absolute_import, division, print_function
 
 import os.path
@@ -448,11 +448,11 @@ def main(_):
 	
 if __name__ == '__main__':
 	tf.app.run()
-'''
+```
 
 To search for an image, use the command
 
-'''bash
+```bash
 python search_image.py "your_image.jpg"
-'''
+```
 

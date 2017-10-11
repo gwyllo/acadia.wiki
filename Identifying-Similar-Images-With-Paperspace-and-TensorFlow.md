@@ -426,7 +426,7 @@ def get_neighbours(featureVector):
 def search(image):
 	feature_vector = get_feature_vector(image)
 	return get_neighbours(feature_vector)
-	
+
 def main(_):
 	image = glob.glob(sys.argv[1])[0]
 	image_name = image.split('.')[0]
@@ -444,9 +444,11 @@ def main(_):
 		neighbour_file_name = file_list[file_index]
 		named_nearest_neighbors.append({ 'filename': neighbour_file_name})
 		
-	with open('search_results/' + image_name +'/'+image_name '.json', 'w') as out:
+	with open('search_results/' + image_name +'/'+image_name + '.json', 'w') as out:
 		json.dump(named_nearest_neighbors, out)
 	print("all done")
+	#return location of closest file for twitter bot
+	return 'data/drawings/'+closest_file
 	
 	
 if __name__ == '__main__':

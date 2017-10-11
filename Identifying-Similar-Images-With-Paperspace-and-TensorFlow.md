@@ -432,19 +432,19 @@ def main(_):
 	image_name = image.split('.')[0]
 	image_indexes = search(image)
 	#create json for output
-	if not os.path.exists('search_results'):
-		os.makedirs('search_results')
+	if not os.path.exists('search_results/'+image_name):
+		os.makedirs('search_results/'+image_name)
 	file_list = os.listdir('image_vectors')
 	#get image name of closest file
 	closest_file = file_list[image_indexes[0]][:-4]
-	shutil.copyfile('data/drawings/'+closest_file, 'search_results/'+closest_file)
+	shutil.copyfile('data/drawings/'+closest_file, 'search_results/'+image_name+'/'+closest_file)
 	
 	named_nearest_neighbors = []
 	for file_index in image_indexes:
 		neighbour_file_name = file_list[file_index]
 		named_nearest_neighbors.append({ 'filename': neighbour_file_name})
 		
-	with open('search_results/' + image_name + '.json', 'w') as out:
+	with open('search_results/' + image_name +'/'+image_name '.json', 'w') as out:
 		json.dump(named_nearest_neighbors, out)
 	print("all done")
 	

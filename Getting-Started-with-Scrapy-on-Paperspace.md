@@ -66,7 +66,6 @@ class AcadiascraperItem(scrapy.Item):
 Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up.
 
 ```python
-# import the necessary packages
 # -*- coding: utf-8 -*-
 from acadiascraper.items import *
 import scrapy
@@ -74,7 +73,7 @@ import scrapy
 class ArchdailySpider(scrapy.Spider):
 	name = "archdaily-spider"
 	def start_requests(self):
-		for page in range(0,1):
+		for page in range(0,10):
 			yield self.make_requests_from_url('http://www.archdaily.com/projects/page/%d'%page)
 	#start_urls = ["http://www.archdaily.com/projects/page/1","http://www.archdaily.com/projects/page/2","http://www.archdaily.com/projects/page/3"]
 	
@@ -96,21 +95,23 @@ class ArchdailySpider(scrapy.Spider):
 	def parse_project(self, response):
 		#Lets try to grab some images. We can even check to markup to only get certain
 		# types of images. Here we can check if image is a drawing
-		#img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@src").extract()
+		img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@data-src").extract()
 		#photographs are identified with the © symbol
 		#img = response.xpath(u"//img[contains(@alt, '©')]/@src").extract()
 		#all images
-		img = response.xpath("//img/@src").extract()
+		#img = response.xpath("//img/@src").extract()
 		#store the result 
 		imageURL = [response.urljoin(i) for i in img]
-
+		
 		# grab the title and publication date of the current issue
 		title = ' '.join(s.rstrip().lstrip() for s in response.css("header.article-header h1::text").extract())
 		tags = response.css(".single-tags-cats a::text").extract()
  		body = ' '.join(s.rstrip() for s in response.css(".afd-post-content p::text").extract() if len(s.rstrip())>0)
+		
 		# Check if we got any images. One way of parsing the scrape is to only 
 		# yield projects that have certain tags e.g. 
-		if imageURL is not None and ("Houses" in tags):
+		# if imgURL is not None and ("Houses" in tags):
+		if imageURL is not None:
 			yield AcadiascraperItem(title=title, tags=tags, body = body, file_urls=imageURL)
 ```
 

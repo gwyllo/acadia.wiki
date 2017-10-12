@@ -39,3 +39,24 @@ To `~.\ml\pcg\datasets\<your_dataset_name>`
 ### View the model  
 `python -m visdom.server`  
 Open browser and visit `localhost:8097`
+
+### Create some bash scripts to automate the commands 
+#### For training  
+`cd ~ml\pcg\`  
+`nano train.sh`
+Paste the following and update `<your_dataset_name>`:  
+`python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen --model pix2pix --which_model_netG unet_256 --which_direction BtoA --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`  
+Save with `Ctrl+Z` and `Ctrl+Y`  
+
+Make it executable with `chmod +x train.sh`  
+
+#### For display
+`cd ~ml\pcg\`  
+`nano display.sh`
+Paste the following:  
+`python -m visdom.server`  
+Save with `Ctrl+Z` and `Ctrl+Y`  
+
+Make it executable with `chmod +x display.sh`  
+
+

@@ -63,7 +63,7 @@ class AcadiascraperItem(scrapy.Item):
 	files = scrapy.Field()
 ```
 
-Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up. (JACK:The following python code is tailored to the archdaily website. To modify this for other websites see the (NAME PENDING) Google DevTools tutorial below)
+Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up. (JACK:The following python code is tailored to the archdaily website. To modify this for other websites see the Google DevTools tutorial below)
 
 ```python
 # -*- coding: utf-8 -*-

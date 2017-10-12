@@ -63,7 +63,7 @@ class AcadiascraperItem(scrapy.Item):
 	files = scrapy.Field()
 ```
 
-Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up.
+Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up. (TODO: NOT SURE IF THIS IS AN ISSUE OR NOT BUT IT IS PROBABLY WORTH EXPLAINING THAT THE FOLLOWING CODE IS SPECIFICALLY FOR ARCH DAILY, IT MIGHT TAKE A WHILE FOR THE STUDENTS TO READ THE SCRAPY DOCS AND UNDERSTAND THAT CERTAIN SYNTAX IS RELATED SPECIFICALLY TO ARCH DAILYS HTML AND THIS WILL CHANGE DEPENDING ON THE WEBSITE THEY WANT TO SCRAPE (SEE DEVTOOLS TUTORIAL BELOW))
 
 ```python
 # -*- coding: utf-8 -*-
@@ -124,6 +124,9 @@ Then we define our spider class and implement the start_requests method that is 
 The parse method gets called once per page in our start pages. You can also run this recursively to scrape pages with 'next' buttons etc. 
 
 We define the parse_project method to tell our spider what to scrape. 
+
+## (Optional) Use Google DevTools to write your own scrapy
+(TODO: Tutorial using chrome to inspect html items)
 
 ## Running the spider 
 

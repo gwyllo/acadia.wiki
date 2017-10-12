@@ -63,7 +63,7 @@ class AcadiascraperItem(scrapy.Item):
 	files = scrapy.Field()
 ```
 
-Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up. (TODO: NOT SURE IF THIS IS AN ISSUE OR NOT BUT IT IS PROBABLY WORTH EXPLAINING THAT THE FOLLOWING CODE IS SPECIFICALLY FOR ARCH DAILY, IT MIGHT TAKE A WHILE FOR THE STUDENTS TO READ THE SCRAPY DOCS AND UNDERSTAND THAT CERTAIN SYNTAX IS RELATED SPECIFICALLY TO ARCH DAILYS HTML AND THIS WILL CHANGE DEPENDING ON THE WEBSITE THEY WANT TO SCRAPE (SEE DEVTOOLS TUTORIAL BELOW))
+Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up. (JACK:The following python code is tailored to the archdaily website. To modify this for other websites see the (NAME PENDING) Google DevTools tutorial below)
 
 ```python
 # -*- coding: utf-8 -*-

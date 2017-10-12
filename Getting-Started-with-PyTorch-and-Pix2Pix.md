@@ -69,3 +69,6 @@ elif which_model_netG == 'unet_512':
 elif which_model_netG == 'unet_1024':
     netG = UnetGenerator(input_nc, output_nc, 10, ngf, norm_layer=norm_layer, use_dropout=use_dropout, gpu_ids=gpu_ids)
 ```
+
+You can then run the model at higher resolutions, but note that you need to match loadsize and finesize to unet size.  
+`python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen2 --model pix2pix --which_model_netG unet_1024 --loadSize 1054 --fineSize 1024 --which_direction AtoB --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`

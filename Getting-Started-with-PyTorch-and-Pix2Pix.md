@@ -60,6 +60,8 @@ Save with `Ctrl+Z` and `Ctrl+Y`
 Make it executable with `chmod +x display.sh`  
 
 ### Working with bigger images  
+To work with bigger images we need to add two more layers to the network, sampling from 256>512 and 512>1024.
+
 Edit the file at `~ml\pcg\models\networks.py`  
 
 Add the lines to the `define_G` function on line 119:  

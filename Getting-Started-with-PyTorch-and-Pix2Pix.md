@@ -1,0 +1,32 @@
+# Getting Started with PyTorch and Pix2Pix
+
+refer `https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`
+
+### Installation
+Install pytorch, torchvision, pytorch vision
+`cd ~`  
+`cd src`  
+`sudo pip install http://download.pytorch.org/whl/cu80/torch-0.2.0.post3-cp27-cp27mu-manylinux1_x86_64.whl`  
+`sudo pip install torchvision`  
+`git clone https://github.com/pytorch/vision`  
+`cd vision`  
+`python setup.py install`  
+`git clone https://github.com/pytorch/vision`  
+`cd vision`  
+`python setup.py install`  
+
+### Install python libraries visdom and dominate.
+`sudo pip install visdom`  
+`sudo pip install dominate`  
+
+
+### Clone pytorch-CycleGAN-and-pix2pix repo  
+Clone pix2pix repo into ml folder:  
+`cd ~`  
+`mkdir ml`  
+`cd ml`  
+`git clone https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`  
+
+Rename it for convenience:  
+`mv pytorch-CycleGAN-and-pix2pix pcg`  
+`cd pcg`  

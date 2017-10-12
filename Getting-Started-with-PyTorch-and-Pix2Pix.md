@@ -4,8 +4,7 @@ refer `https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`
 
 ### Installation
 Install pytorch, torchvision, pytorch vision  
-`cd ~`  
-`cd src`  
+`cd ~\src`  
 `sudo pip install http://download.pytorch.org/whl/cu80/torch-0.2.0.post3-cp27-cp27mu-manylinux1_x86_64.whl`  
 `sudo pip install torchvision`  
 `git clone https://github.com/pytorch/vision`  

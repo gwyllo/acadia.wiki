@@ -35,4 +35,8 @@ Formatted as [A][B] as one image (squares)
 To `~.\ml\pcg\datasets\<your_dataset_name>`
 
 ### Train the model
-`python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen --model pix2pix --which_model_netG unet_256 --which_direction BtoA --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`  
+`python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen --model pix2pix --which_model_netG unet_256 --which_direction BtoA --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`
+
+### View the model  
+`python -m visdom.server`  
+Open browser and visit `localhost:8097`

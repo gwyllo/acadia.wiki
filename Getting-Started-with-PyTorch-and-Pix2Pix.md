@@ -59,4 +59,13 @@ Save with `Ctrl+Z` and `Ctrl+Y`
 
 Make it executable with `chmod +x display.sh`  
 
+### Working with bigger images  
+Edit the file at `~ml\pcg\models\networks.py`  
 
+Add the lines to the `define_G` function on line 119:  
+```
+elif which_model_netG == 'unet_512':
+    netG = UnetGenerator(input_nc, output_nc, 9, ngf, norm_layer=norm_layer, use_dropout=use_dropout, gpu_ids=gpu_ids)
+elif which_model_netG == 'unet_1024':
+    netG = UnetGenerator(input_nc, output_nc, 10, ngf, norm_layer=norm_layer, use_dropout=use_dropout, gpu_ids=gpu_ids)
+```

@@ -110,7 +110,7 @@ class ArchdailySpider(scrapy.Spider):
 		
 		# Check if we got any images. One way of parsing the scrape is to only 
 		# yield projects that have certain tags e.g. 
-		# if imgURL is not None and ("Houses" in tags):
+		# if imageURL is not None and ("Houses" in tags):
 		if imageURL is not None:
 			yield AcadiascraperItem(title=title, tags=tags, body = body, file_urls=imageURL)
 ```

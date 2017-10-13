@@ -117,13 +117,22 @@ for sp in splits:
         print "Could not load file: "+img_src_path
 ```
 
-Insert the following to `~\ml\pcg\test.py` on line 14:  
+Insert the following to `~\ml\pcg\test.py` on line 14, below `opt_no_flip=True`:  
+```
+import subprocess
 
-TODO
+def execute_shell(cmd):
+	print("... Executing command: "+cmd)
+	p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+	for c in iter(p.stdout.readline, ''):
+		print(c)
+	p.wait()
+```
 
-
-Make a folder `~\ml\pcg\datasets\<your_dataset_name>\single` and upload the single images you want to test.
-
+When you test the model, test with the flag `dataset_mode single`.  
+Your source images should now be `~\ml\pcg\datasets\<your_dataset_name>\single\<your_image.jpg>`  
+Combined images will be located in `~\ml\pcg\datasets\<your_dataset_name>\test\<your_image.jpg>`  
+And results with be `--results_dir`, typically `./results`
 
 ### Arguments
 #### General

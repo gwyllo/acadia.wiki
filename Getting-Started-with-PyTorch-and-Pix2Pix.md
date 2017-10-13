@@ -77,10 +77,11 @@ You can then run the model at higher resolutions, but note that you need to matc
 `python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen2 --model pix2pix --which_model_netG unet_1024 --loadSize 1054 --fineSize 1024 --which_direction AtoB --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`
 
 ### Testing single images  
-Change line 10 in `~\ml\pcg\models\models.py` to:  
-`assert(opt.dataset_mode == 'aligned' or opt.dataset_mode == 'single')`
+We will write a quick script to duplicate and combine the single image into side by side. Insert the following to `~\ml\pcg\test.py` on line 14:  
 
-Change the function `set_input` on lines 63-69 of `~\ml\pcg\models\pix2pix_model.py` to:  
+-- need to import cv2
+-- run combine_ab automatically
+
 
 
 ### Arguments

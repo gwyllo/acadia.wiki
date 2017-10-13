@@ -32,7 +32,7 @@ Setting up an http server on the paperspace machine to host files. Local applica
 ***
 * Start up that HTTP Server
 
-`python -m SimpleHTTPServerWithUpload.py`
+`python SimpleHTTPServerWithUpload.py`
 ***
 * In another tab: Run localtunnel
 

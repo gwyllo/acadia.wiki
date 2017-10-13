@@ -1,6 +1,7 @@
 # Getting Started with PyTorch and Pix2Pix
 
-refer `https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`
+refer `https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`  
+misc note: `https://stackoverflow.com/questions/455037/convert-tabs-to-spaces-in-notepad`
 
 ### Installation
 Install pytorch, torchvision, pytorch vision  
@@ -76,8 +77,11 @@ You can then run the model at higher resolutions, but note that you need to matc
 `python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen2 --model pix2pix --which_model_netG unet_1024 --loadSize 1054 --fineSize 1024 --which_direction AtoB --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`
 
 ### Testing single images  
-Change line 10 in `~/ml/pcg/models/models.py` to:  
+Change line 10 in `~\ml\pcg\models\models.py` to:  
 `assert(opt.dataset_mode == 'aligned' or opt.dataset_mode == 'single')`
+
+Change the function `set_input` on lines 63-69 of `~\ml\pcg\models\pix2pix_model.py` to:  
+
 
 ### Arguments
 #### General

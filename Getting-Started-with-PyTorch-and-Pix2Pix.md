@@ -134,6 +134,19 @@ Your source images should now be `~\ml\pcg\datasets\<your_dataset_name>\single\<
 Combined images will be located in `~\ml\pcg\datasets\<your_dataset_name>\test\<your_image.jpg>`  
 And results with be `--results_dir`, typically `./results`
 
+### Connecting to twitter
+refer `https://scotch.io/tutorials/build-a-tweet-bot-with-python`  
+
+Create the following files in `~\ml\pcg\`  
+```
+# secrets.py
+consumer_key = 'your_consumer_key'
+consumer_secret = 'your_consumer_secret '
+access_token = 'your_access_token '
+access_secret = 'access_secret '
+```
+
+
 ### Arguments
 #### General
 ```

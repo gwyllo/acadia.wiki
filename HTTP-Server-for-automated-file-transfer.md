@@ -44,7 +44,7 @@ Put the following code snippets wherever you need them:
 C#
 
     string uri = "https://xyzabc.ngrok.io/";
-    string pathToDirectory = "pics/incoming/";
+    string pathToDirectory = "pics/incoming/"; //make sure this path actually exists on the server
     string fullAddress = uri + pathToDirectory;
 
     System.Net.WebClient myClient = new System.Net.WebClient();

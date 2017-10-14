@@ -43,12 +43,12 @@ Put the following code snippets wherever you need them:
 
 C#
 
-    string uri = "https://xyzabc.ngrok.io/";
+    string serverAddress = "https://xyzabc.ngrok.io/";
     string pathToDirectory = "pics/incoming/"; //make sure this path actually exists on the server
-    string fullAddress = uri + pathToDirectory;
+    Uri myUri = new Uri(serverAddress + pathToDirectory);
 
     System.Net.WebClient myClient = new System.Net.WebClient();
-    myClient.UploadFileAsync(new Uri(fullAddress), pathToLocalFile);
+    myClient.UploadFileAsync(myUri, pathToLocalFile);
 
 Python (not tested)
 

@@ -4,41 +4,34 @@ Setting up an http server on the paperspace machine to host files. Local applica
 
 # On remote Paperspace machine
 
-* Start with updating OS
-
-`sudo apt-get update --fix-missing`
-***
-* Add Node.js PPA
-
-`sudo apt-get install python-software-properties`
-
-`curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -`
-***
-* Install Node.js and NPM
-
-`sudo apt-get install nodejs`
-***
-* Install localtunnel
-
-`sudo npm install -g localtunnel`
-***
 * Go to directory that you want to share
 
 `cd <path-to-directory>`
-***
-* Put SimpleHTTPServerWithUpload.py into that directory (all in one line)
+
+* Download SimpleHTTPServerWithUpload.py into that directory (all in one line)
 
 `wget https://gist.githubusercontent.com/UniIsland/3346170/raw/059aca1d510c615df3d9fedafabac4d538ebe352/SimpleHTTPServerWithUpload.py`
 ***
-* Start up that HTTP Server
+* In another tab: Download and unzip ngrok
+
+`wget https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-linux-amd64.zip`
+
+`unzip ngrok-stable-linux-amd64.zip`
+
+`rm ngrok-stable-linux-amd64.zip`
+
+* And run ngrok
+
+`./ngrok http 8000`
+
+You will be shown an overview and log of the traffic. copy the address "http://xyzabc.ngrok.io". This is your public URI. You can open it in your browser and paste pass it to any code where you need it.
+
+***
+* back to first tab: Start up that HTTP Server
 
 `python SimpleHTTPServerWithUpload.py`
-***
-* In another tab: Run localtunnel
 
-`lt --port 8000`
-
-You should be shown a web address ending in 'xyzabc.localtunnel.me'. This is your public URI. Copy it!
+Now you have a Python http server running that handles incoming messages and files. ngrok forms the connection to the public network. Have fun!
 
 # On local machine
 

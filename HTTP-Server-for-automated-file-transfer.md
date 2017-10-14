@@ -14,6 +14,8 @@ Setting up an http server on the paperspace machine to host files. Local applica
 ***
 * In another tab: Download and unzip ngrok
 
+`cd <whereever>`
+
 `wget https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-linux-amd64.zip`
 
 `unzip ngrok-stable-linux-amd64.zip`
@@ -50,6 +52,6 @@ Python (not tested)
 
     import requests
     
-    uri = 'https://xyzabc.localtunnel.me/pics/incoming/';
+    uri = 'https://xyzabc.ngrok.io/pics/incoming/';
     files = {'file': open(path_to_local_file, 'r')}
     r = requests.post(uri, files=files)

@@ -35,6 +35,8 @@ You will be shown an overview and log of the traffic. copy the address "http://x
 
 Now you have a Python http server running that handles incoming messages and files. ngrok forms the connection to the public network. Have fun!
 
+Whenever you want to start up the server again just run SimpleHTTPServerWithUpload.py and ngrok in two different terminal tabs.
+
 # On local machine
 
 Put the following code snippets wherever you need them:

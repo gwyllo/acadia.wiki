@@ -41,7 +41,7 @@ Put the following code snippets wherever you need them:
 
 C#
 
-    string uri = "https://xyzabc.localtunnel.me/";
+    string uri = "https://xyzabc.ngrok.io/";
     string pathToDirectory = "pics/incoming/";
     string fullAddress = uri + pathToDirectory;
 

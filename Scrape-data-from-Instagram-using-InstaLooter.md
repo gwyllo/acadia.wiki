@@ -25,15 +25,19 @@ python -m instaLooter batch <batch_file>
 ## Examples
 
 Download all pictures from the instagram profile in the current directory:
+
 `python -m instaLooter instagram`
 
 Download the latest 20 pictures or videos tagged with python to /tmp:
+
 `python -m instaLooter hashtag python /tmp -n 20 -v -c MYLOGIN`
 
 Download a single post from an url in the current directory:
+
 `python -m instaLooter post "https://www.instagram.com/p/BFB6znLg5s1/"`
 
 Use a configuration file to download from several account using custom parameters (see Batch mode):
+
 `python -m instaLooter batch /path/to/a/config/file.ini`
 
 See more on the Usage page of the online documentation.

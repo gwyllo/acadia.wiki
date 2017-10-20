@@ -21,7 +21,7 @@ sudo python setup.py install
 If you are using our ACADIA ML Image you can skip these steps: icrawler is already installed for you.
 
 ## Examples
-
+The following are a simplified version of this documentation http://icrawler.readthedocs.io/en/latest/usage.html#built-in-crawlers
 
 ### Google
 open `google_crawler.py` using notepad++
@@ -35,3 +35,16 @@ ctrl+s the file and in the terminal run
 `python google_crawler.py`
 
 icrawler will now go through and scrape the original images from the first 1000 results of the specified google search and will save them numerically in the icrawler dir in a folder called your_image_dir
+
+### Flikr
+```bash
+from datetime import date
+from icrawler.builtin import FlickrImageCrawler
+
+flickr_crawler = FlickrImageCrawler('your_apikey',
+	storage={'root_dir': 'your_image_dir'})
+flickr_crawler.crawl(max_num=1000, tags='child,baby',
+	group_id='68012010@N00', min_upload_date=date(2015, 5, 1))
+```
+
+Supported optional searching arguments are listed in https://www.flickr.com/services/api/flickr.photos.search.html. Here are some examples.

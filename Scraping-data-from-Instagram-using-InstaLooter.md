@@ -9,11 +9,10 @@ pip install --user instaLooter
 ## Logging in and out
 Before scraping any content you have to login on Instagram through instaLooter. (If you don't have an Instagram account you can sign up here https://www.instagram.com)
 
-Navigate to the instaLooter directory and use the login subcommand
+Navigate to the instaLooter directory and use the login subcommand below to interactively login using your username and password.
 
 `python -m instaLooter login`
 
-to interactively login using your username and password.
 
 ## Usage
 InstaLooter comes with its CLI:

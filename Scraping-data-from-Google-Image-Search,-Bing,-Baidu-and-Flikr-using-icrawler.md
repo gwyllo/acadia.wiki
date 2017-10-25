@@ -24,7 +24,7 @@ If you are using our ACADIA ML Image you can skip these steps: icrawler is alrea
 The following are a simplified version of this documentation http://icrawler.readthedocs.io/en/latest/usage.html#built-in-crawlers
 
 ### Google
-open `google_crawler.py` using notepad++
+Using notepad++ - Navigate to the icrawler/builtin dir and open  open the google_crawler.py `ml/icrawler/builtin/google_crawler.py` 
 
 Now you need to specify the google search keyword as well as the maximum amount of images you want to scrape. To do this edit the .py file with the relevant information. For this example we are going to search for morphosis plan with a maximum number of 1000 search results. 
 

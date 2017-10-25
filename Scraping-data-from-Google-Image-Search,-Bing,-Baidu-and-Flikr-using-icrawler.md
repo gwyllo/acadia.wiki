@@ -36,7 +36,7 @@ ctrl+s the file and in the terminal run
 
 icrawler will now go through and scrape the original images from the first 1000 results of the specified google search and will save them numerically in the icrawler dir in a folder called your_image_dir
 
-### Flikr
+### (TODO:Flikr
 ```bash
 from datetime import date
 from icrawler.builtin import FlickrImageCrawler

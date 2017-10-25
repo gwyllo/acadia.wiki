@@ -461,3 +461,4 @@ To search for an image, use the command
 python search_image.py "your_image.jpg"
 ```
 
+Note - the Inception model is stored in a temporary folder and will need to be re-downloaded after restarting your machine.

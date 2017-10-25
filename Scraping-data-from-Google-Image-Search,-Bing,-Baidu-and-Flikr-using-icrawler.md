@@ -20,7 +20,7 @@ sudo python setup.py install
 ```
 If you are using our ACADIA ML Image you can skip these steps: icrawler is already installed for you.
 
-## Examples
+## Using
 The following are a simplified version of this documentation http://icrawler.readthedocs.io/en/latest/usage.html#built-in-crawlers
 
 ### Google

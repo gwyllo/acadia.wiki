@@ -32,8 +32,4 @@ icrawler will now go through and scrape the original images from the first 1000 
 ### Bing & Baidu
 The process is the exact same for both the bing & baidu crawlers just subtitute the file: `python google_crawler.py`
 
-for `python bing_crawler.py`
-
-or 
-
-`python baidu_crawler.py`
+for `python bing_crawler.py` or `python baidu_crawler.py`

@@ -30,4 +30,12 @@ ctrl+s the file and in the terminal run the command:
 icrawler will now go through and scrape the original images from the first 1000 results of the specified google search and will save them numerically in the icrawler dir in a folder called your_image_dir
 
 ### Bing & Baidu
-The process is the exact same for both the bing & baidu crawlers
+The process is the exact same for both the bing & baidu crawlers just subtitute the file
+
+`python google_crawler.py`
+
+for `python bing_crawler.py`
+
+or 
+
+`python baidu_crawler.py`

@@ -24,7 +24,7 @@ Install CycleTraffic
 
 ## On local:
 
-* Download content of `https://github.com/HeinzBenjamin/CycleTrafficLocal/` to a <directory-of-your-choice>
+* Download content of `https://github.com/HeinzBenjamin/CycleTrafficLocal/` to a -directory-of-your-choice-
 
 * open WinSCP -> connect to remote via sftp
 
@@ -32,7 +32,7 @@ Install CycleTraffic
 
 * Commands > Static Custom Commands > Keep Local Directory up to Date > Tick "Continue on error" and set interval to 5 sec > okay
 
-* [inside WinSCP] on local browse to <directory-of-your-choice>/share/myPics_outgoing; on remote browse to ~/AcadiaWS/CycleTraffic/share/myPics_incoming
+* [inside WinSCP] on local browse to -directory-of-your-choice-/share/myPics_outgoing; on remote browse to ~/AcadiaWS/CycleTraffic/share/myPics_incoming
 
 * Commands > Keep Remote Directory up to Date > Tick "Continue on error" and "Synchronize on start" > Start > Minimize
 
@@ -40,7 +40,7 @@ Install CycleTraffic
 
 * Open CycleTrafficLocal.3dm (Rhino) and CycleTrafficLocal.gh (Grasshopper)
 
-* In the GH panel replace <directory-of-your-choice> with the actual path on your computer
+* In the GH panel replace -directory-of-your-choice- with the actual path on your computer
 
 
 ## On remote:

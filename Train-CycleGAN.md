@@ -1,4 +1,6 @@
-* Install CycleGAN
+* Install CycleGAN (if not already there):
+
+* `git clone https://github.com/junyanz/CycleGAN`
 
 * `cd CycleGAN`
 

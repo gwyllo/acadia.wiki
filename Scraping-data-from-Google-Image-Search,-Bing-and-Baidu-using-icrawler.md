@@ -19,14 +19,14 @@ Note - I'm using Notepad++ FTP to edit files since it is quicker than the papers
 To use icrawler you will need to navigate to the ml/icrawler/acadia_spiders directory within the paper space terminal
 
 ### Google
-Before we enter any commands into the terminal we must first edit the google_crawler.py file located in the directory ml/icrawler/acadia_spiders. Using notepad++ FTP to edit the file - specify the google search keyword as well as the maximum amount of images you want to scrape. For this example we are going to search for 'morphosis plan' with a maximum number of '1000' search results. 
+Before we enter any commands into the terminal we must first edit the google_crawler.py file located in the directory ml/icrawler/acadia_spiders. Using notepad++ FTP to edit the file - specify the google search keyword as well as the maximum amount of images you want to scrape. For this example we are going to search for 'brick facade' with a maximum number of '1000' search results. 
 
 ```bash
 from icrawler.builtin import BaiduImageCrawler, BingImageCrawler, GoogleImageCrawler
 
 google_crawler = GoogleImageCrawler(parser_threads=2, downloader_threads=4,
 	storage={'root_dir': 'your_image_dir'})
-google_crawler.crawl(keyword='brick building', offset=0, max_num=1000,
+google_crawler.crawl(keyword='brick facade', offset=0, max_num=1000,
 	date_min=None, date_max=None,
 	min_size=(200,200), max_size=None)
 ```

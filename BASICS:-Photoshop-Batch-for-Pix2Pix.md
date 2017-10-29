@@ -53,6 +53,6 @@ Whilst still recording, save the file (JPG, quality 8-10), and close the documen
 ### Batch process
 Batch the collection by going to File > Automate > Batch, choosing your Combine_A_And_B action.
 
-<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/cap2.jpg" width="700">
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/cap2.JPG" width="700">
 
 *Note: You can still edit your "ProcessImage" action and the rest will update.*

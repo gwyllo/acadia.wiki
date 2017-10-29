@@ -187,7 +187,7 @@ The spider will save any images it find to the output directory we specified in 
 
 ## (optional) Different Acadia Spiders
 We have written several spiders that scrape both archdaily and dezeen. You can use them by calling the following names after the crawl function:
-dezeen-spider _______ https://www.dezeen.com/page/%d<br></br>
-ad-projects _________ http://www.archdaily.com/projects/%d<br></br>
-ad-categories _______ http://www.archdaily.com/categories/%d<br></br>
-ad-tags _____________ http://www.archdaily.com/tags/%d<br></br>
+dezeen-spider https://www.dezeen.com/page/%d<br></br>
+ad-projects http://www.archdaily.com/projects/%d<br></br>
+ad-categories http://www.archdaily.com/categories/%d<br></br>
+ad-tags http://www.archdaily.com/tags/%d<br></br>

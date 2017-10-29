@@ -1,8 +1,6 @@
 ## icrawler 
 The following will install icrawler on a linux machine from scratch. Note that most of these instructions are from the [original documentation](http://icrawler.readthedocs.io/) If you are using our ACADIA ML Image you can skip these steps: icrawler is already installed for you.
 
-This package is a mini framework of web crawlers. Scrapy is heavy and powerful, while icrawler is tiny and flexible. icrawler is useful because it provides built-in crawlers for popular image sites like flickr and search engines such as Google, Bing and Baidu.
-
 ### Installation
 The quick way:
 `pip install icrawler`

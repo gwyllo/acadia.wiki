@@ -4,12 +4,7 @@ We've already installed scrapy and created a default project called acadiascrape
 
 ## Defining a spider name and start page
 
-You will need to define a name for your spider to make it easy to run your script with scrapy. Change the class name and name property to something easy to remember:
-
-```python
-class _your_spider_name (self):
- name= "your_spider_name"
-```
+You will need to define a name for your spider to make it easy to run your script with scrapy. Change the class name and name property to something easy to remember.
 
 If your website follows the /page/#/ format then just change the domain in the make_requests_from_url method. Change the loop to tell scrapy how many pages to scrape. 
 

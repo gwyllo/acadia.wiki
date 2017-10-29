@@ -119,19 +119,68 @@ You might need to change the line endings to unix by going to Edit > EOL Convers
 
 I'll walk through this code one step at a time. First we are make sure we are working with the right encoding and import all of the libraries we will need.
 
-Then we define our spider class and implement the start_requests method that is called by the spider on initialisation. This spider is going to crawl pages from archdaily - but you can use the exact same structure to crawl any paginated website. 
+```python
+# -*- coding: utf-8 -*-
+from acadiascraper.items import *
+import scrapy
+```
+
+Then we define our spider class and implement the start_requests method that is called by the spider on initialisation. This spider is going to crawl pages from dezeen - but you can use the exact same structure to crawl any paginated website.
+
+```python
+class DezeenSpider(scrapy.Spider):
+	name = "dezeen-spider"
+	def start_requests(self):
+		#Specify the start and end pages of your scrape (0,10) will scrape from page 0 through to page 10 (0,1000) will scrape from page 0 through to page 1000 etc
+		for page in range(0,10):
+			yield self.make_requests_from_url('https://www.dezeen.com/page/%d'%page)
+```
 
 The parse method gets called once per page in our start pages. You can also run this recursively to scrape pages with 'next' buttons etc. 
 
-We define the parse_project method to tell our spider what to scrape. 
+```python
+def parse(self, response):
+		for href in response.xpath("//ul[contains(@class, 'main-story-list')]//h3//a"):
+		# get all of the projects on the page based on the markup
+			if href is not None:
+				#print href
+				urlpath = response.urljoin(href.xpath("@href").extract_first())
+				#print urlpath
+				#call the parse_project function
+				yield scrapy.Request(urlpath, self.parse_project)
+```
 
+We define the parse_project method to tell our spider what to scrape. 
+```python
+def parse_project(self, response):
+		#Lets try to grab some images. We can even check to markup to only get certain
+		# types of images. Here we can check if image is a drawing
+		#img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@src").extract()
+		
+		# get the image path to the nr image - ie. the main one
+		img = response.xpath('//img[contains(@class, "size-full")]/@src').extract()
+		imgURL = img #[i.split("?")[0] for i in img]
+		
+		#print imgURL
+		
+		# grab the title and publication date of the current issue
+		title = ' '.join(s.rstrip().lstrip() for s in response.css("article.main-article h1::text").extract())
+		tags = response.css(".article-tags a::text").extract()
+ 		body = ' '.join(s.rstrip() for s in response.css("section.main-article-body p::text").extract() if len(s.rstrip())>0)
+		#print body
+		#Check if we got any images. 
+		#uncomment the line bellow to only yield projects that have certain tags eg. wood
+		if imgURL is not None and ("wood" in tags):
+		#if imageURL is not None:
+			yield AcadiascraperItem(title=title, tags=tags, body=body, file_urls=imgURL)
+```
 ## Running the spider 
 
 Open a new terminal and navigate to the acadiascraper folder. Then run the following command. 
 
 ```bash
-cd acadiascraper
-scrapy crawl archdaily-spider -o output.json
+cd ml/acadiascraper
+scrapy crawl dezeen-spider -o output.json
 ```
 
 The spider will save any images it find to the output directory we specified in settings.py, and will create a json file with all of our data. 

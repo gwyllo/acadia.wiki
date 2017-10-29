@@ -4,7 +4,7 @@ These instructions outline how to go from a single image, to a side by side [A][
 
 NB: Ensure you make a copy of your dataset as we will overwrite the original.
 
-<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/original.jpg" width="600">
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/original.jpg" width="700">
 
 ### Action 1
 Create a new file named `photoshop_fill_square.js` and paste the contents:   
@@ -17,7 +17,7 @@ docRef.width>docRef.height ? docRef.resizeImage(undefined, size, undefined) : do
 app.activeDocument.resizeCanvas(UnitValue(size,"px"),UnitValue(size,"px"));
 ```
 
-<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step 1.jpg" width="600">
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step 1.jpg" width="700">
 
 
 Create an action called 'Resize_Fill' referencing this script by going to Actions > Record and then File > Scripts > Browse. Stop recording after execution and undo changes.
@@ -29,7 +29,7 @@ Layer 1 (processed image) - SELECTED
 Layer 0 (original image) - UNLOCKED
 ```
 
-<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step_2.jpg" width="600">
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step_2.jpg" width="700">
 
 
 ### Action 3
@@ -41,7 +41,7 @@ The action should consist of:
 * Move the original image to the right
 * Flatten the entire document with Layer > Flatten Image
 
-<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step_3.jpg" width="600">
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step_3.jpg" width="700">
 
 
 ### Action 4
@@ -53,6 +53,6 @@ Whilst still recording, save the file (JPG, quality 8-10), and close the documen
 ### Batch process
 Batch the collection by going to File > Automate > Batch, choosing your Combine_A_And_B action.
 
-![](https://github.com/gwyllo/acadia/blob/master/photoshop/images/cap2.JPG)
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/cap2.jpg" width="700">
 
 *Note: You can still edit your "ProcessImage" action and the rest will update.*

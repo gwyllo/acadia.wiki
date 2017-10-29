@@ -17,7 +17,7 @@ docRef.width>docRef.height ? docRef.resizeImage(undefined, size, undefined) : do
 app.activeDocument.resizeCanvas(UnitValue(size,"px"),UnitValue(size,"px"));
 ```
 
-<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step1.jpg" width="600">
+<img src="https://github.com/gwyllo/acadia/blob/master/photoshop/images/step 1.jpg" width="600">
 
 
 Create an action called 'Resize_Fill' referencing this script by going to Actions > Record and then File > Scripts > Browse. Stop recording after execution and undo changes.

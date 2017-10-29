@@ -1,51 +1,71 @@
 # Getting Started with PyTorch and Pix2Pix
 
-refer `https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`  
-misc note: `https://stackoverflow.com/questions/455037/convert-tabs-to-spaces-in-notepad`
+refer `https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix
+misc note: `https://stackoverflow.com/questions/455037/convert-tabs-to-spaces-in-notepad
 
 ### Installation
 Install pytorch, torchvision, pytorch vision  
-`cd ~\src`  
-`sudo pip install http://download.pytorch.org/whl/cu80/torch-0.2.0.post3-cp27-cp27mu-manylinux1_x86_64.whl`  
-`sudo pip install torchvision`  
-`git clone https://github.com/pytorch/vision`  
-`cd vision`  
-`python setup.py install`  
-`git clone https://github.com/pytorch/vision`  
-`cd vision`  
-`python setup.py install`  
+
+```bash
+cd ~\src
+sudo pip install http://download.pytorch.org/whl/cu80/torch-0.2.0.post3-cp27-cp27mu-manylinux1_x86_64.whl
+sudo pip install torchvision
+git clone https://github.com/pytorch/vision
+cd vision
+python setup.py install
+git clone https://github.com/pytorch/vision
+cd vision
+python setup.py install
+```
 
 ### Install python libraries visdom and dominate.
-`sudo pip install visdom`  
-`sudo pip install dominate`  
+```bash
+sudo pip install visdom
+sudo pip install dominate
+```
 
 ### Clone pytorch-CycleGAN-and-pix2pix repo  
 Clone pix2pix repo into ml folder:  
-`cd ~`  
-`mkdir ml`  
-`cd ml`  
-`git clone https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix`  
+
+```bash
+cd ~
+mkdir ml
+cd ml
+git clone https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix
+```
 
 Rename it for convenience:  
-`mv pytorch-CycleGAN-and-pix2pix pcg`  
-`cd pcg`  
+```bash
+mv pytorch-CycleGAN-and-pix2pix pcg
+cd pcg 
+```
 
 ### Upload some training data  
 Formatted as [A][B] as one image (squares)  
 To `~.\ml\pcg\datasets\<your_dataset_name>`
 
 ### Train the model
-`python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen --model pix2pix --which_model_netG unet_256 --which_direction BtoA --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`
+
+```bash
+python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen --model pix2pix --which_model_netG unet_256 --which_direction BtoA --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0
+```
 
 ### View the model  
-`python -m visdom.server`  
+```bash
+python -m visdom.server
+```
 Open browser and visit `localhost:8097`
 
 ### Create some bash scripts to automate the commands 
 #### For training  
-`cd ~ml\pcg\`  
-`nano train.sh`
+
+```bash
+cd ~ml\pcg\
+nano train.sh
+```
+
 Paste the following and update `<your_dataset_name>`:  
+
 `python train.py --dataroot ./datasets/<your_dataset_name> --name <your_dataset_name>_gen --model pix2pix --which_model_netG unet_256 --which_direction BtoA --lambda_A 100 --dataset_mode aligned --no_lsgan --norm batch --pool_size 0`  
 Save with `Ctrl+Z` and `Ctrl+Y`  
 

@@ -38,5 +38,3 @@ access_secret = 'your_data'
 ### Run the bot
 `cd ~/acadia/pix2pix`  
 `python image2imagebot.py ./single.sh`
-
-

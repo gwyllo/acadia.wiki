@@ -24,7 +24,11 @@ python -m instaLooter batch <batch_file>
 
 ## Examples
 
-To download all pictures from the instagram profile into the current directory in a folder named scrape01:
+To download all pictures from the uglybelgianhouses instagram profile into the current directory in a folder named scrape01:
 
-`python -m instaLooter instagram scrape01`
+`python -m instaLooter uglybelgianhouses scrape01`
+
+To download all pictures from the #concrete hashtag into the current directory in a folder named scrape01:
+
+`python -m instaLooter hashtag concrete scrape01`
 

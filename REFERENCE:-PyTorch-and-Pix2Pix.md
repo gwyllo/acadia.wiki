@@ -80,6 +80,11 @@ Save with `Ctrl+Z` and `Ctrl+Y`
 
 Make it executable with `chmod +x display.sh`  
 
+### test.sh
+```
+python test.py --dataroot ./datasets/$1 --name $2 --model pix2pix --which_model_netG unet_1024 --loadSize 1054 --fineSize 1024 --which_direction BtoA --dataset_mode single --norm batch
+```
+
 ### Working with bigger images  
 To work with bigger images we need to add two more layers to the network, sampling from 256>512 and 512>1024.
 
@@ -147,6 +152,10 @@ def execute_shell(cmd):
 	for c in iter(p.stdout.readline, ''):
 		print(c)
 	p.wait()
+
+if (opt.dataset_mode=="single"):
+    execute_shell("python combine_singular.py --input_dir "+opt.dataroot+"/single/ --output_dir "+opt.dataroot+"/test/")
+    opt.dataset_mode="aligned"
 ```
 
 When you test the model, test with the flag `dataset_mode single`.  

@@ -5,11 +5,11 @@ Using the up to date image and/or git
 ## Upload datasets
 Images should be side by side square images [A][B]  
 Default training direction is BtoA  
-Folder structure should be /datasets/$dataset_name/[train, val, test, single]  
+In `/datasets/$dataset_name/` create folders train, val, test, and single.  
 
 ## Train the model
-Put training image pairs `/datasets/$dataset_name/train/`
-`bash train.sh $dataset_name $model_name`
+Put training image pairs `/datasets/$dataset_name/train/`  
+`bash train.sh $dataset_name $model_name`  
 
 ## Load the display
 In a new terminal:

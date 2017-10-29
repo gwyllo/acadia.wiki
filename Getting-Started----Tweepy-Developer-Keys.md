@@ -9,6 +9,15 @@ Make sure you [link your mobile phone](https://twitter.com/settings/add_phone) w
 
 
 ## Getting Developer / Consumer Twitter Keys
-Head to the twitter [API Developer Page](https://apps.twitter.com/app/new) to create an application so that you can get access to your Twitter Keys.
+Head to the twitter [API Developer Page](https://apps.twitter.com/app/new) to create an application so that you can get access to your Twitter Keys. Input the following information to create your app:
 
-![](https://pasteboard.co/GRcHFFo.png)
+`Name: (make up an arbitrary name)`
+
+`Description: Following tweepy tutorial`
+
+`Website: http://2017.acadia.org/`
+
+Once you've created your app the following screen will show your Consumer API key - copy this for later use.
+
+
+

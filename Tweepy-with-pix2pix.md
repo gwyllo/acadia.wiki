@@ -97,7 +97,7 @@ def process_image(filename):
 class BotStreamer(tweepy.StreamListener):	
 	def on_status(self, status):
 		#dont respond to replies, only new tweets
-		if status.in_reply_to_user_id_str is None:
+		if status.in_reply_to_user_id_str is not None:
 			username = status.user.screen_name
 			status_id = status.id 
 			

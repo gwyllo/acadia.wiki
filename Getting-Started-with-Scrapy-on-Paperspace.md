@@ -62,26 +62,27 @@ class AcadiascraperItem(scrapy.Item):
 	file_urls = scrapy.Field()
 	files = scrapy.Field()
 ```
-
-Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called acadiaspider.py and open it up. 
+Now we will write the python code that actually tells our spider what to do. Create a new file in acadiaspider/spiders called dezeenspider.py and open it up. 
 
 ```python
 # -*- coding: utf-8 -*-
 from acadiascraper.items import *
 import scrapy
  
-class ArchdailySpider(scrapy.Spider):
-	name = "archdaily-spider"
+class DezeenSpider(scrapy.Spider):
+	name = "dezeen-spider"
 	def start_requests(self):
+		#Specify the start and end pages of your scrape (0,10) will scrape from page 0 through to page 10 (0,1000) will scrape from page 0 through to page 1000 etc
 		for page in range(0,10):
-			yield self.make_requests_from_url('http://www.archdaily.com/projects/page/%d'%page)
-	#start_urls = ["http://www.archdaily.com/projects/page/1","http://www.archdaily.com/projects/page/2","http://www.archdaily.com/projects/page/3"]
+			yield self.make_requests_from_url('https://www.dezeen.com/page/%d'%page)
 	
 	def parse(self, response):
+		for href in response.xpath("//ul[contains(@class, 'main-story-list')]//h3//a"):
 		# get all of the projects on the page based on the markup
-		for href in response.xpath("//div[contains(@class, 'afd-post-stream')]/h3/a"):
 			if href is not None:
+				#print href
 				urlpath = response.urljoin(href.xpath("@href").extract_first())
+				#print urlpath
 				#call the parse_project function
 				yield scrapy.Request(urlpath, self.parse_project)
 		
@@ -91,28 +92,27 @@ class ArchdailySpider(scrapy.Spider):
 		#if next is not None:
 			#yield scrapy.Request(next.xpath("@href").extract_first(), self.parse)
 
-
 	def parse_project(self, response):
 		#Lets try to grab some images. We can even check to markup to only get certain
 		# types of images. Here we can check if image is a drawing
-		img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@data-src").extract()
-		#photographs are identified with the © symbol
-		#img = response.xpath(u"//img[contains(@alt, '©')]/@data-src").extract()
-		#all images
-		#img = response.xpath("//img/@data-src").extract()
-		#store the result 
-		imageURL = [response.urljoin(i) for i in img]
+		#img = response.xpath("//img[contains(@alt, 'elevation') or contains(@alt, 'Elevation') or contains(@alt, 'plan') or contains(@alt, 'Plan') or contains(@alt, 'section') or contains(@alt, 'Section')]/@src").extract()
+		
+		# get the image path to the nr image - ie. the main one
+		img = response.xpath('//img[contains(@class, "size-full")]/@src').extract()
+		imgURL = img #[i.split("?")[0] for i in img]
+		
+		#print imgURL
 		
 		# grab the title and publication date of the current issue
-		title = ' '.join(s.rstrip().lstrip() for s in response.css("header.article-header h1::text").extract())
-		tags = response.css(".single-tags-cats a::text").extract()
- 		body = ' '.join(s.rstrip() for s in response.css(".afd-post-content p::text").extract() if len(s.rstrip())>0)
-		
-		# Check if we got any images. One way of parsing the scrape is to only 
-		# yield projects that have certain tags e.g. 
-		# if imageURL is not None and ("Houses" in tags):
-		if imageURL is not None:
-			yield AcadiascraperItem(title=title, tags=tags, body = body, file_urls=imageURL)
+		title = ' '.join(s.rstrip().lstrip() for s in response.css("article.main-article h1::text").extract())
+		tags = response.css(".article-tags a::text").extract()
+ 		body = ' '.join(s.rstrip() for s in response.css("section.main-article-body p::text").extract() if len(s.rstrip())>0)
+		#print body
+		#Check if we got any images. 
+		#uncomment the line bellow to only yield projects that have certain tags eg. wood
+		if imgURL is not None and ("wood" in tags):
+		#if imageURL is not None:
+			yield AcadiascraperItem(title=title, tags=tags, body=body, file_urls=imgURL)
 ```
 
 You might need to change the line endings to unix by going to Edit > EOL Conversion > Unix. 

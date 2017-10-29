@@ -186,6 +186,10 @@ scrapy crawl dezeen-spider -o output.json
 The spider will save any images it find to the output directory we specified in settings.py, and will create a json file with all of our data. 
 
 ## (optional) Different Acadia Spiders
+
+Note - archdaily implemented scraping protection after we downloaded so many of their images. If you want to scrape archdaily you will need to install scrapy in a virtual machine and downgrade the version of cryptography you are using. 
+https://github.com/scrapy/scrapy/issues/2916
+
 We have written several spiders that scrape both archdaily and dezeen. You can use them by calling the following names after the crawl function:<br></br>
 dezeen-spider<br></br>
 ad-projects<br></br>

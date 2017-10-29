@@ -2,7 +2,12 @@ Using the up to date image and/or git
 
 `cd ~/acadia/pix2pix`
 
-## Test the model
+## Upload datasets
+Images should be side by side square images [A][B]  
+Default training direction is BtoA  
+Folder structure should be /datasets/$dataset_name/[train, val, test, single]  
+
+## Train the model
 Put training image pairs `/datasets/$dataset_name/train/`
 `bash train.sh $dataset_name $model_name`
 

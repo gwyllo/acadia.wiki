@@ -31,6 +31,7 @@ access_secret = 'your_data'
 ```
 
 ## Run the bot to respond to posts containing an image
+`cd ~/acadia/pix2pix`  
 `python image2imagebot.py ./single.sh`
 
 

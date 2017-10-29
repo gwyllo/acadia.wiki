@@ -1,0 +1,14 @@
+### Tweepy
+
+***
+
+## Creating a twitter account
+[Create a twitter account](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=12&cad=rja&uact=8&ved=0ahUKEwjys7_yqZbXAhXJQSYKHfAIC0UQFghaMAs&url=https%3A%2F%2Ftwitter.com%2Fsignup%3Flang%3Den&usg=AOvVaw1MfJ_wTmLtjRlnLzZ8bNkM) and follow the prompts.
+
+Make sure you [link your mobile phone](https://twitter.com/settings/add_phone) when creating your account.
+
+
+## Getting Developer / Consumer Twitter Keys
+Head to the twitter [API Developer Page](https://apps.twitter.com/app/new) to create an application so that you can get access to your Twitter Keys.
+
+![](https://pasteboard.co/GRcHFFo.png)

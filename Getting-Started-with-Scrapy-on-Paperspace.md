@@ -115,7 +115,6 @@ class ArchdailySpider(scrapy.Spider):
 			yield AcadiascraperItem(title=title, tags=tags, body = body, file_urls=imageURL)
 ```
 
-EDIT_JACK: THIS PART MIGHT WORK BETTER AS A WALK THROUGH THAT EXPLAINS THE CODE ABOVE. AS A BREAK DOWN
 You might need to change the line endings to unix by going to Edit > EOL Conversion > Unix. 
 
 I'll walk through this code one step at a time. First we are make sure we are working with the right encoding and import all of the libraries we will need.

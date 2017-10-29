@@ -17,7 +17,7 @@ Head to the twitter [API Developer Page](https://apps.twitter.com/app/new) to cr
 
 `Website: http://2017.acadia.org/`
 
-Once you've created your app the following screen will show your Consumer API key - copy this for later use.
+Once you've created your app in the following screen underneath 'Application Settings' will show your Consumer API key - copy this for later use.
 
 
 

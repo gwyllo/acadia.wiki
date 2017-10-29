@@ -21,7 +21,7 @@ To use icrawler you will need to navigate to the ml/icrawler/acadia_spiders dire
 ### Google
 Before we enter any commands into the terminal we must first edit the google_crawler.py file located in the directory ml/icrawler/acadia_spiders. Using notepad++ FTP to edit the file - specify the google search keyword as well as the maximum amount of images you want to scrape. For this example we are going to search for 'brick facade' with a maximum number of '1000' search results. 
 
-```bash
+```python
 from icrawler.builtin import BaiduImageCrawler, BingImageCrawler, GoogleImageCrawler
 
 google_crawler = GoogleImageCrawler(parser_threads=2, downloader_threads=4,

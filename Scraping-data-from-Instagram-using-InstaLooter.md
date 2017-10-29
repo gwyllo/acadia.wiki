@@ -17,7 +17,7 @@ InstaLooter comes with its CLI making it really easy to use:
 
 ```bash
 python -m instaLooter <username> [<directory>] [options]
-python -m instaLooter (hashtag <hashtag> <directory> [options]
+python -m instaLooter hashtag <hashtag> <directory> [options]
 python -m instaLooter post <post_token> <directory> [options]
 python -m instaLooter batch <batch_file>
 ```

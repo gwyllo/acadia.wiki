@@ -16,7 +16,9 @@ From this page you will require:
 `Consumer Key (API Key)`  
 `Consumer Secret (API Secret)`  
 `Access Token`  
-`Access Token Secret`  
+`Access Token Secret`
+
+To access your apps in future go to [https://apps.twitter.com/](https://apps.twitter.com/)
 
 ## Hello World
 

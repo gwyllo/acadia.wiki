@@ -16,8 +16,8 @@ Follow the tutorial on scrapy [here](https://github.com/gwyllo/acadia/wiki/Getti
 Image features are extracted from Google's pre-trained 'Inception2015' classification model. This model is really good at telling the difference between thousands of different objects but isn't trained on buildings or architectural drawings. Performance could be significantly improved with a custom classification model. (TODO: tutorial)
 
 ## Extracting and Saving Feature Vectors
-- Put your data in a folder in ml/imagesearch/data. For our tutorial model we used a collection of 2000 drawings from archdaily. 
-- Create a new python script in ml/imagesearch called classify_image.py. Use the following code from Douglas du Haime's tutorial:
+- Put your data in a folder in /featuresearch/data. For our tutorial model we used a collection of 2000 drawings from archdaily. 
+- Create a new python script in /featuresearch called classify_image.py. Use the following code from Douglas du Haime's tutorial:
 
 ```python
 from __future__ import absolute_import, division, print_function

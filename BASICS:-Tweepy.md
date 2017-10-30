@@ -37,6 +37,8 @@ access_secret = 'your_secret'
 ``` python
 # twittertextbot.py
 
+import tweepy
+
 # import our keys
 from twittersecrets import *
 

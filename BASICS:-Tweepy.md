@@ -52,6 +52,8 @@ Run the bot with `python twittertextbot.py`
 ``` python
 # twittertextbot.py
 
+import tweepy
+
 # import our keys
 from twittersecrets import *
 
@@ -60,5 +62,24 @@ auth = tweepy.OAuthHandler(consumer_key, consumer_secret)
 auth.set_access_token(access_token, access_token_secret)
 api = tweepy.API(auth)
 
-api.update_status(status="Hello World!")
+#create a class inherithing from the tweepy  StreamListener
+class BotStreamer(tweepy.StreamListener):
+
+    # Called when a new status arrives which is passed down from the on_data method of the StreamListener
+    def on_status(self, status):
+        username = status.user.screen_name 
+        status_id = status.id
+
+    #entities provide structured data from Tweets including resolved URLs, media, hashtags and mentions without having to parse the text to extract that information
+        if 'media' in status.entities:
+            for image in status.entities['media']:
+                tweet_image(image['media_url'], username, status_id)
+
+# Instantiate the class
+myStreamListener = BotStreamer()
+# Set up a stream
+stream = tweepy.Stream(auth, myStreamListener)
+# Listen for our twitter handle
+stream.filter(track=[handle])
 ```
+

@@ -83,3 +83,5 @@ stream.filter(track=[handle])
 print "Finished."
 ```
 
+### Tips
+If you hit errors, or the listener fails to close properly, you may need to kill the processes manually with `pkill -9 python`.

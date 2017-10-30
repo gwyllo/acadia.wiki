@@ -75,19 +75,19 @@ class BotStreamer(tweepy.StreamListener):
         # ignore replies - direct tweets only to stop chains
 
         if status.in_reply_to_status_id_str is None:
-            print "responding to @"+username
+            print ("responding to @"+username)
             api.update_status("Thanks for the tweet @"+username+"!", in_reply_to_status_id=status_id)
         else:
-            print "ignoring reply from @"+username
+            print ("ignoring reply from @"+username)
 
 # Instantiate the class
 myStreamListener = BotStreamer()
 # Set up a stream
 stream = tweepy.Stream(auth, myStreamListener)
-print "Listening for "+handle
+print ("Listening for "+handle)
 # Listen for our twitter handle
 stream.filter(track=[handle])
-print "Finished."
+print ("Finished.")
 ```
 
 ### Tips

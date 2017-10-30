@@ -7,7 +7,7 @@ The quick way:
 
 You can also manually install it by:
 ```bash
-git clone git@github.com:hellock/icrawler.git
+git clone https://github.com/hellock/icrawler
 cd icrawler
 sudo python setup.py install
 ```

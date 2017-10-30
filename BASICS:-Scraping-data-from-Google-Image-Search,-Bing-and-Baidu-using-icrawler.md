@@ -14,10 +14,10 @@ sudo python setup.py install
 ## Using
 Note - I'm using Notepad++ FTP to edit files since it is quicker than the paperspace remote desktop. If you want to setup Notepad++ FTP you can do so [here](https://github.com/gwyllo/acadia/wiki/Getting-Started-with-Paperspace,-winSCP-and-Notepad--)
 
-To use icrawler you will need to navigate to the ml/icrawler/acadia_spiders directory within the paper space terminal
+To use icrawler you will need to navigate to the icrawler/acadia_spiders directory within the terminal
 
 ### Google
-Before we enter any commands into the terminal we must first edit the google_crawler.py file located in the directory ml/icrawler/acadia_spiders. Using notepad++ FTP to edit the file - specify the google search keyword as well as the maximum amount of images you want to scrape. For this example we are going to search for 'brick facade' with a maximum number of '1000' search results. 
+Before we enter any commands into the terminal we must first edit the google_crawler.py file located in the directory icrawler/acadia_spiders. Using notepad++ FTP to edit the file - specify the google search keyword as well as the maximum amount of images you want to scrape. For this example we are going to search for 'brick facade' with a maximum number of '1000' search results. 
 
 ```python
 from icrawler.builtin import BaiduImageCrawler, BingImageCrawler, GoogleImageCrawler

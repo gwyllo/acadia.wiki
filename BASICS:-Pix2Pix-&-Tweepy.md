@@ -21,7 +21,7 @@ Put images in `/datasets/acadia/single/`
 Results will be in `/results/acadia/images/`
 
 ## Set up a twitter bot
-Copy `image2imagebot.py` and `twittersecrets.py` to `~/acadia/pix2pix`  
+Copy `twittersecrets.py` to `~/acadia/pix2pix`  
 Update twittersecrets.py accordingly  
 
 ### Create a secrets file 

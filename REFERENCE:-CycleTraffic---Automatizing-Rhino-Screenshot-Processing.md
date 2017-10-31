@@ -45,7 +45,7 @@ Install CycleTraffic
 
 ## On remote:
 
-* `cd ~/AcadiaWS/CycleTraffic`
+* `cd ~/acadia/CycleTraffic`
 
 * `sh watch_dir.sh`
 

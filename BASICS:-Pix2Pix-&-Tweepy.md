@@ -5,20 +5,20 @@ Using the up to date image and/or git
 ## Upload datasets
 Images should be side by side square images [A][B]  
 Default training direction is BtoA  
-In `/datasets/$dataset_name/` create folders train, val, test, and single.  
+In `/datasets/acadia/` create folders train, val, test, and single.  
 
 ## Train the model
-Put training image pairs `/datasets/$dataset_name/train/`  
-`bash train.sh $dataset_name $model_name`  
+Put training image pairs `/datasets/acadia/train/`  
+`bash train.sh acadia acadia`  
 
 ## Load the display
 In a new terminal:
 `bash display.sh`
 
 ## Test the model
-Put images in `/datasets/$dataset_name/single/`  
-`bash test.sh $dataset_name $model_name`  
-Results will be in `/results/$model_name/images/`
+Put images in `/datasets/acadia/single/`  
+`bash test.sh acadia acadia`  
+Results will be in `/results/acadia/images/`
 
 ## Set up a twitter bot
 Copy `image2imagebot.py` and `twittersecrets.py` to `~/acadia/pix2pix`  

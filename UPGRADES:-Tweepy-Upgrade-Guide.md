@@ -4,7 +4,7 @@ Install OpenCV
  
 `pip install opencv-python`
 
-Update git  
+Pull changes from the acadia git repository
 `cd ~/acadia`  
 `git reset`  
 `git clean -f`  

@@ -1,9 +1,7 @@
 Modding P5000 GPU for pix2pix/tweepy
 
 Install OpenCV 
-
-
-`cd ~/acadia/pix2pix`  
+ 
 `pip install opencv-python`
 
 Update git  

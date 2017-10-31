@@ -6,7 +6,7 @@ Install OpenCV
 `cd ~/acadia/pix2pix`  
 `pip install opencv-python`
 
-Update git
+Update git  
 `cd ~/acadia`  
 `git reset`  
 `git clean -f`  

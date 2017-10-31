@@ -7,20 +7,19 @@ Install OpenCV
 `pip install opencv-python`
 
 Update git
-
 `cd ~/acadia`  
 `git reset`  
 `git clean -f`  
 `git pull`
 
-
-
-
-
-
-
-
-
+  
+  
+  
+  
+  
+  
+  
+  
 And, if that doesn't work ....   
 
 Edit the values in `single.sh`:  

@@ -7,9 +7,9 @@ Install CycleGAN
 
 * `cd ~`
 
-* `mkdir AcadiaWS`
+* `mkdir acadia`
 
-* `cd AcadiaWS`
+* `cd acadia`
 
 * `git clone https://github.com/junyanz/CycleGAN`
 
@@ -17,7 +17,7 @@ Install CycleGAN
 
 Install CycleTraffic
 
-* `cd ~/AcadiaWS`
+* `cd ~/acadia`
 
 * `git clone https://github.com/HeinzBenjamin/CycleTraffic`
 

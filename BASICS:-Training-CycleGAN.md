@@ -18,4 +18,4 @@ Create a file `~/acadia/pix2pix/singlecg.sh` with the contents:
 
 ```
 
-Launch twitter the same as pix2pix with `python image2imagebot.py ./single.sh @------------`
+Launch twitter the same as pix2pix with `python image2imagebot.py ./single.sh @-----------`

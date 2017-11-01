@@ -8,7 +8,10 @@ model_name=acadiacg
 python train.py --dataroot ./datasets/$dataset_name --name $model_name --model cycle_gan --no_dropout --display_freq 10
 ```
 
-Make the file executable by right click > properties > permissions or `chmod +x train_cyclegan.sh`
+Make the file executable by right click > properties > permissions or `chmod +x train_cyclegan.sh`  
+
+Start training with `bash train_cyclegan.sh`  
+Start the display with `bash display.sh`  
 
 ### Hook it up to twitter
 Create a file `~/acadia/pix2pix/singlecg.sh` with the contents:   

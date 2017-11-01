@@ -7,3 +7,15 @@ model_name=acadiacg
 
 python train.py --dataroot ./datasets/$dataset_name --name $model_name --model cycle_gan --no_dropout --display_freq 10
 ```
+
+### Hook it up to twitter
+Create a file `~/acadia/pix2pix/singlecg.sh` with the contents:   
+```
+
+@TODO
+
+
+
+```
+
+Launch twitter the same as pix2pix with `python image2imagebot.py ./single.sh @------------`
